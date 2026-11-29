@@ -1,6 +1,6 @@
 # Etiketleme kılavuzu
 
-**Sürüm:** 0.1 (taslak, pilot öncesi) · **Tarih:** 29.11.2026
+**Sürüm:** 0.2 (taslak, pilot öncesi) · **Tarih:** 29.11.2026
 
 Bu kılavuz, KAP açıklamalarının olumlu / olumsuz / nötr olarak etiketlenmesinde tüm etiketleyicilerin aynı kararı verebilmesi için yazılmıştır. Pilot etiketleme (50–100 duyuru) sonrasında gerçek örneklerle güncellenecek ve danışman onayıyla 1.0 sürümüne geçecektir.
 
@@ -94,9 +94,9 @@ Tablo tipik durumları gösterir; her açıklama yine K1–K8 ile değerlendiril
 |---|---|---|---|
 | **Yeni iş ilişkisi / sözleşme / ihale** | Önemli sözleşme imzalanması, ihale kazanılması, sipariş alınması | Önemli sözleşmenin feshi / iptali, ihalenin kaybedilmesi veya iptali | Önemsiz büyüklükte iş (K4), mevcut sözleşmenin rutin uzatılması |
 | **Yatırım / kapasite / tesis** | Yeni tesis, kapasite artışı, yatırım teşvik belgesi, üretime başlama | Yatırımın iptali / ertelenmesi, tesis kapanışı, üretimin durması (yangın, kaza, grev, deprem) | Yatırımın beklenen ara adımı, yer seçimi gibi henüz sonucu olmayan bilgiler |
-| **Sermaye artırımı / azaltımı** | **[ÖNERİ]** Amacı açıkça büyüme yatırımı olan bedelli artırım | Özkaynak kaybı / borç ödeme zorunluluğu gerekçeli artırım; TTK 376 kapsamında sermaye kaybı bildirimi | **[ÖNERİ]** Bedelsiz (iç kaynaklardan) artırım; amacı belirtilmemiş bedelli artırım; süreç adımları |
-| **Kâr payı** | **[ÖNERİ]** Kâr payı dağıtım kararı / önerisi | Zarar nedeniyle dağıtılmaması | Ödeme tarihi / yöntemi gibi teknik bildirimler; önceden açıklanan kararın tekrarı |
-| **Pay geri alım** | — | — | **[ÖNERİ]** Program başlatılması ve işlem bildirimleri (rutin) |
+| **Sermaye artırımı / azaltımı** | — (bedelli artırım hiçbir durumda `olumlu` etiketlenmez) | Bedelli artırımın gerekçesi finansal sıkıntıya işaret ediyorsa: özkaynak kaybı, borç ödeme / yeniden yapılandırma zorunluluğu, işletme sermayesi açığı, TTK 376 kapsamında sermaye kaybı | Gerekçesi finansal sıkıntı olmayan bedelli artırım (büyüme yatırımı, amacı belirtilmemiş vb.); **[ÖNERİ]** bedelsiz (iç kaynaklardan) artırım; süreç adımları |
+| **Kâr payı** | Kâr payı dağıtım kararı veya önerisi (nakit ya da pay olarak) | Zarar nedeniyle dağıtılmaması | Ödeme tarihi / yöntemi gibi teknik bildirimler; önceden açıklanan kararın tekrarı |
+| **Pay geri alım** | Şirketin kendi paylarını geri alması: program kararı, program kapsamında gerçekleştirilen alım bildirimleri | — | Yönetici veya ortakların kendi pay alım-satımları (K2) |
 | **Borçlanma aracı ihracı** | Uygun koşullu önemli finansman sağlanması **[ÖNERİ]** | Temerrüt, ödeyememe, yapılandırma ihtiyacı | İhraç tavanı başvurusu, rutin ihraç, kupon / itfa ödemeleri |
 | **Dava / hukuki süreç / ceza** | Şirket lehine önemli karar, aleyhteki davanın / cezanın kaldırılması | Şirket aleyhine önemli dava, idari para cezası, olumsuz karar | Önemsiz tutarlı veya yalnızca usulle ilgili gelişmeler; sonucu belirsiz dava açılması **[ÖNERİ]** |
 | **Birleşme / devralma / satış** | Faaliyeti büyüten satın alma; değerinin üzerinde / kârlı varlık satışı | Zararına veya zorunlu varlık satışı; büyük bir iş kolunun kaybı | Grup içi yeniden yapılanma, süreç adımları |
@@ -122,6 +122,10 @@ Aşağıdaki örnekler **kurgusaldır** ve yalnızca kuralları göstermek için
 | 8 | "Daha önce duyurduğumuz 200 milyon USD tutarlı ihracat sözleşmesi karşı tarafça feshedilmiştir." | `olumsuz` | 0 | K5 (fesih) |
 | 9 | "Kredi derecelendirme kuruluşu şirketimizin notunu AA olarak teyit etmiş, görünümünü durağan olarak belirlemiştir." | `notr` | 0 | Tablo: derecelendirme (teyit) |
 | 10 | "2025 yılı net dönem zararımız bir önceki yıla göre %40 azalarak 120 milyon TL olmuştur." | `olumlu` | 1 | K6 (net iyileşme, ama hâlâ zarar) |
+| 11 | "Yönetim kurulumuz 2025 yılı kârından pay başına 2,50 TL nakit kâr payı dağıtılmasını genel kurula önermiştir." | `olumlu` | 0 | Tablo: kâr payı |
+| 12 | "Pay geri alım programı kapsamında 27.11.2026 tarihinde ortalama 41,20 TL fiyatla 150.000 adet pay geri alınmıştır." | `olumlu` | 0 | Tablo: pay geri alım |
+| 13 | "Şirketimizin 1 milyar TL olan sermayesinin 3 milyar TL'ye bedelli olarak artırılmasına karar verilmiştir. Elde edilecek fon yeni üretim hattı yatırımında kullanılacaktır." | `notr` | 0 | Tablo: sermaye artırımı (gerekçe finansal sıkıntı değil) |
+| 14 | "Kısa vadeli banka borçlarımızın ödenmesi ve özkaynaklarımızın güçlendirilmesi amacıyla sermayemizin bedelli olarak artırılmasına karar verilmiştir." | `olumsuz` | 0 | Tablo: sermaye artırımı (borç ödeme gerekçesi) |
 
 ## 6. `belirsiz` bayrağı
 
@@ -159,9 +163,9 @@ Belirsiz işaretlenen duyurular silinmez; ayrıca raporlanır ve kılavuzun gün
 
 ## 9. Pilotta karara bağlanacak sorular
 
-1. **Kâr payı:** dağıtım kararı her zaman `olumlu` mu, yoksa yalnızca önceki yıla göre artış varsa mı?
-2. **Sermaye artırımı:** bedelli artırım varsayılan olarak `notr` mu kalmalı? Bedelsiz artırım `notr` mu?
-3. **Pay geri alım:** programın başlatılması `olumlu` mu `notr` mu?
+1. ~~Kâr payı~~ → **karara bağlandı (v0.2):** dağıtım kararı / önerisi `olumlu`.
+2. **Sermaye artırımı:** bedelli artırım → **karara bağlandı (v0.2):** içeriğe göre `olumsuz` veya `notr`. **Açık:** bedelsiz artırım `notr` mu?
+3. ~~Pay geri alım~~ → **karara bağlandı (v0.2):** `olumlu`.
 4. **K4 eşikleri:** %1 ve %5 sınırları pilot örneklerinde makul sonuç veriyor mu?
 5. **Niyet aşaması (K5):** yönlü etiket + belirsiz mi, yoksa doğrudan `notr` mu?
 6. **Ekler:** asıl bilginin yalnızca ekte olduğu durumlarda ek okunmalı mı? (Öneri: evet, kısa ekler okunur; uzun finansal tablolar okunmaz.)
@@ -172,3 +176,4 @@ Belirsiz işaretlenen duyurular silinmez; ayrıca raporlanır ve kılavuzun gün
 | Sürüm | Tarih | Değişiklik |
 |---|---|---|
 | 0.1 | 29.11.2026 | İlk taslak; öneri belgesindeki etiket tanımları temel alındı |
+| 0.2 | 29.11.2026 | Ekip kararları: kâr payı dağıtımı `olumlu`; pay geri alım `olumlu`; bedelli sermaye artırımı içeriğe göre `olumsuz` veya `notr` (hiçbir durumda `olumlu` değil). Örnek 11–14 eklendi. |
