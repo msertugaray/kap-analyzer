@@ -1,10 +1,10 @@
 # Etiketleme kılavuzu
 
-**Sürüm:** 0.2 (taslak, pilot öncesi) · **Tarih:** 29.11.2026
+**Sürüm:** 0.3 (taslak, pilot öncesi) · **Tarih:** 29.11.2026
 
 Bu kılavuz, KAP açıklamalarının olumlu / olumsuz / nötr olarak etiketlenmesinde tüm etiketleyicilerin aynı kararı verebilmesi için yazılmıştır. Pilot etiketleme (50–100 duyuru) sonrasında gerçek örneklerle güncellenecek ve danışman onayıyla 1.0 sürümüne geçecektir.
 
-> Kılavuzdaki **[ÖNERİ]** işaretli kurallar pilotta sınanacak geçici kararlardır. Pilotta tartışılıp kesinleştirilecek, sonucu "Değişiklik kaydı" bölümüne yazılacaktır.
+> 0.3 sürümünde ekip, önceki taslaktaki tüm açık soruları karara bağlamıştır (Bölüm 9). Kurallar pilot etiketlemede sınanacak; değişiklikler "Değişiklik kaydı" bölümüne yazılacaktır.
 
 ---
 
@@ -36,7 +36,7 @@ Kurallar sırayla uygulanır. Bir kural kararı belirliyorsa sonrakilere geçilm
 
 ### K1 · Yalnızca açıklamanın kendisine bak
 
-- Karar, açıklama metnine (ve varsa ekine) dayanır.
+- Karar, açıklama metnine ve **eklerine** dayanır. Bildirimin tüm ekleri (PDF vb.) okunur.
 - İnternetten şirket araştırılmaz, haberlere ve fiyat grafiğine bakılmaz, açıklamadan sonra ne olduğu dikkate alınmaz.
 - **İzin verilen tek dış bilgi:** veri dosyasındaki `endeks` alanı (şirketin kaba ölçeği). Bkz. K4.
 
@@ -59,7 +59,7 @@ Açıklama şirket için açıkça iyi ya da kötü bir sonuç bildiriyor mu? Ko
 Yönü olan bir gelişmenin şirket için **anlamlı büyüklükte** olması gerekir. Önemsiz büyüklükteki gelişmeler `notr` olur.
 
 1. Metin büyüklüğü şirket ölçeğiyle ilişkilendiriyorsa (örn. "son yıllık hasılatımızın %8'ine karşılık gelmektedir") bunu kullan.
-2. **[ÖNERİ]** Oran verilmişse kaba eşikler:
+2. Oran verilmişse eşikler:
    - hasılatın / aktiflerin / özkaynağın **%5 ve üzeri** → önemli
    - **%1'in altı** → genellikle önemsiz → `notr`
    - arası → bağlama göre karar ver; kararsızsan `belirsiz = 1`
@@ -69,7 +69,8 @@ Yönü olan bir gelişmenin şirket için **anlamlı büyüklükte** olması ger
 ### K5 · Kesinlik
 
 - **Gerçekleşmiş veya bağlayıcı** gelişmeler (imzalanan sözleşme, kesinleşen karar, ihale sonucu) yönüne göre etiketlenir.
-- **Niyet / görüşme / değerlendirme aşaması** (niyet mektubu, ön protokol, "görüşmelere başlanmıştır", "değerlendirilmektedir"): **[ÖNERİ]** yön açıksa yönlü etiket + `belirsiz = 1`; sonucu belirsiz bir inceleme ise `notr`.
+- **Niyet / görüşme / değerlendirme aşaması** (niyet mektubu, bağlayıcı olmayan ön protokol, "görüşmelere başlanmıştır"): yön açıksa **yönlü etiket + `belirsiz = 1`**. Yönü belli olmayan bir inceleme ("seçenekler değerlendirilmektedir") ise `notr`.
+- **Sonucu belli olmayan riskler** (örn. şirket aleyhine önemli dava açılması): **`olumsuz` + `belirsiz = 1`**.
 - **İptal, fesih, erteleme, reddedilme**: daha önce olumlu olan bir gelişmenin bozulması → `olumsuz`.
 
 ### K6 · Karışık haberler
@@ -92,17 +93,17 @@ Tablo tipik durumları gösterir; her açıklama yine K1–K8 ile değerlendiril
 
 | Konu grubu | `olumlu` | `olumsuz` | `notr` |
 |---|---|---|---|
-| **Yeni iş ilişkisi / sözleşme / ihale** | Önemli sözleşme imzalanması, ihale kazanılması, sipariş alınması | Önemli sözleşmenin feshi / iptali, ihalenin kaybedilmesi veya iptali | Önemsiz büyüklükte iş (K4), mevcut sözleşmenin rutin uzatılması |
-| **Yatırım / kapasite / tesis** | Yeni tesis, kapasite artışı, yatırım teşvik belgesi, üretime başlama | Yatırımın iptali / ertelenmesi, tesis kapanışı, üretimin durması (yangın, kaza, grev, deprem) | Yatırımın beklenen ara adımı, yer seçimi gibi henüz sonucu olmayan bilgiler |
-| **Sermaye artırımı / azaltımı** | — (bedelli artırım hiçbir durumda `olumlu` etiketlenmez) | Bedelli artırımın gerekçesi finansal sıkıntıya işaret ediyorsa: özkaynak kaybı, borç ödeme / yeniden yapılandırma zorunluluğu, işletme sermayesi açığı, TTK 376 kapsamında sermaye kaybı | Gerekçesi finansal sıkıntı olmayan bedelli artırım (büyüme yatırımı, amacı belirtilmemiş vb.); **[ÖNERİ]** bedelsiz (iç kaynaklardan) artırım; süreç adımları |
-| **Kâr payı** | Kâr payı dağıtım kararı veya önerisi (nakit ya da pay olarak) | Zarar nedeniyle dağıtılmaması | Ödeme tarihi / yöntemi gibi teknik bildirimler; önceden açıklanan kararın tekrarı |
-| **Pay geri alım** | Şirketin kendi paylarını geri alması: program kararı, program kapsamında gerçekleştirilen alım bildirimleri | — | Yönetici veya ortakların kendi pay alım-satımları (K2) |
-| **Borçlanma aracı ihracı** | Uygun koşullu önemli finansman sağlanması **[ÖNERİ]** | Temerrüt, ödeyememe, yapılandırma ihtiyacı | İhraç tavanı başvurusu, rutin ihraç, kupon / itfa ödemeleri |
-| **Dava / hukuki süreç / ceza** | Şirket lehine önemli karar, aleyhteki davanın / cezanın kaldırılması | Şirket aleyhine önemli dava, idari para cezası, olumsuz karar | Önemsiz tutarlı veya yalnızca usulle ilgili gelişmeler; sonucu belirsiz dava açılması **[ÖNERİ]** |
-| **Birleşme / devralma / satış** | Faaliyeti büyüten satın alma; değerinin üzerinde / kârlı varlık satışı | Zararına veya zorunlu varlık satışı; büyük bir iş kolunun kaybı | Grup içi yeniden yapılanma, süreç adımları |
-| **Yönetim / personel değişikliği** | — | **[ÖNERİ]** Şirketteki bir sorunla ilişkilendirilen ani üst düzey ayrılık | Rutin atama, istifa, yönetim kurulu değişikliği |
-| **Finansal sonuç / beklenti** | Kâr artışı, zarardan kâra geçiş, beklentinin yukarı revizyonu | Zarar, kâr düşüşü, beklentinin aşağı revizyonu | Yalnızca açıklama tarihi bildirimi, kıyas içermeyen tablo |
-| **Kredi derecelendirme** | Not veya görünüm artışı | Not veya görünüm düşüşü, izlemeye alma (negatif) | Notun ve görünümün teyidi |
+| **Yeni iş ilişkisi / sözleşme / ihale** | Önemli sözleşme imzalanması, ihale kazanılması, sipariş alınması; mevcut sözleşmenin **önemli tutar artışıyla** yenilenmesi / uzatılması | Önemli sözleşmenin feshi / iptali, ihalenin kaybedilmesi veya iptali | Önemsiz büyüklükte iş (K4); sözleşmenin **aynı veya önemsiz farkla** yenilenmesi / uzatılması |
+| **Yatırım / kapasite / tesis** | Yeni tesis, kapasite artışı, yatırım teşvik belgesi alınması, üretime başlama | Yatırımın iptali / ertelenmesi, tesis kapanışı, üretimin durması (yangın, kaza, grev, deprem) | Yatırımın beklenen ara adımı, yer seçimi gibi henüz sonucu olmayan bilgiler |
+| **Sermaye artırımı / azaltımı** | Bedelsiz (iç kaynaklardan) sermaye artırımı; **istisna:** stratejik bir yatırımcının tahsisli bedelli artırımla ortak olması | Gerekçesi finansal sıkıntıya işaret eden bedelli artırım (özkaynak kaybı, borç ödeme / yeniden yapılandırma, işletme sermayesi açığı); TTK 376 kapsamında sermaye kaybı; geçmiş yıl zararlarına mahsup için sermaye azaltımı (eş zamanlı bedelli artırımla birlikte olsa da) | Diğer tüm bedelli artırımlar (büyüme yatırımı, amacı belirtilmemiş vb.); süreç adımları (SPK onayı, tescil, rüçhan tarihleri) |
+| **Kâr payı** | Kâr payı dağıtım kararı veya önerisi (nakit ya da pay olarak) | Zarar nedeniyle dağıtılmaması | Zarar dışı gerekçeyle (yatırımların finansmanı vb.) veya gerekçesiz dağıtılmaması; ödeme tarihi / yöntemi gibi teknik bildirimler; önceden açıklanan kararın tekrarı |
+| **Pay geri alım** | Şirketin kendi paylarını geri alması: program kararı, program kapsamında gerçekleştirilen alım bildirimleri | Programın süresi dolmadan **iptal edilmesi** | Süresi dolan programın sona ermesi; yönetici veya ortakların kendi pay alım-satımları (K2) |
+| **Borçlanma aracı ihracı** (kredi kullanımı dahil) | **Önemli tutarda** (K4) kredi kullanımı veya tahvil / bono ihracı | Temerrüt, ödeyememe, yapılandırma ihtiyacı | Önemsiz tutarda veya rutin ihraç, ihraç tavanı başvurusu, kupon / itfa ödemeleri |
+| **Dava / hukuki süreç / ceza** | Şirket lehine önemli karar, aleyhteki davanın / cezanın kaldırılması | Şirket aleyhine önemli karar veya idari para cezası; önemli tutarlı dava açılması (**+ `belirsiz = 1`**, K5) | Önemsiz tutarlı veya yalnızca usulle ilgili gelişmeler |
+| **Birleşme / devralma / satış** | Önemli satın alma; iştirak, bağlı ortaklık veya varlık satışı (kâr / zarar belirtilmemişse de); bağlı ortaklık veya iştirake sermaye konulması | Metinde zararına ya da finansal sıkıntı nedeniyle zorunlu yapıldığı belirtilen satış; büyük bir iş kolunun kaybı | Hakim ortağın pay satışı / kontrolün el değiştirmesi (**+ `belirsiz = 1`**); grup içi yeniden yapılanma; süreç adımları |
+| **Yönetim / personel değişikliği** | — | Metinde şirketteki bir sorunla açıkça ilişkilendirilen ayrılık | Rutin atama, istifa, yönetim kurulu değişikliği; üst düzey yöneticinin **gerekçe belirtilmeden** ani istifası |
+| **Finansal sonuç / beklenti** | Kâr artışı, zarardan kâra geçiş, zararın azalması (**+ `belirsiz = 1`**, K6), beklentinin yukarı revizyonu | Zarar, kâr düşüşü, beklentinin aşağı revizyonu | Yalnızca açıklama tarihi bildirimi, kıyas içermeyen tablo |
+| **Kredi derecelendirme** | Not artışı; not aynı kalıp görünümün pozitife çekilmesi | Not düşüşü; görünümün negatife çekilmesi; negatif izlemeye alma | Notun ve görünümün teyidi |
 | **Rutin / idari bildirim** | — | — | K2'deki bildirimler |
 | **Diğer** | Ruhsat / lisans / patent alınması, sigorta tazminatı, devlet desteği | Ruhsat / lisans iptali, faaliyet durdurma kararı, siber saldırı, önemli hasar | Diğer bilgilendirmeler |
 
@@ -126,6 +127,9 @@ Aşağıdaki örnekler **kurgusaldır** ve yalnızca kuralları göstermek için
 | 12 | "Pay geri alım programı kapsamında 27.11.2026 tarihinde ortalama 41,20 TL fiyatla 150.000 adet pay geri alınmıştır." | `olumlu` | 0 | Tablo: pay geri alım |
 | 13 | "Şirketimizin 1 milyar TL olan sermayesinin 3 milyar TL'ye bedelli olarak artırılmasına karar verilmiştir. Elde edilecek fon yeni üretim hattı yatırımında kullanılacaktır." | `notr` | 0 | Tablo: sermaye artırımı (gerekçe finansal sıkıntı değil) |
 | 14 | "Kısa vadeli banka borçlarımızın ödenmesi ve özkaynaklarımızın güçlendirilmesi amacıyla sermayemizin bedelli olarak artırılmasına karar verilmiştir." | `olumsuz` | 0 | Tablo: sermaye artırımı (borç ödeme gerekçesi) |
+| 15 | "Sermayemizin tamamı iç kaynaklardan karşılanmak üzere 500 milyon TL'den 2 milyar TL'ye bedelsiz olarak artırılmasına karar verilmiştir." | `olumlu` | 0 | Tablo: sermaye artırımı (bedelsiz) |
+| 16 | "Sermaye artırımının tamamı, sektörünün önde gelen uluslararası şirketlerinden Z'ye tahsis edilmek suretiyle bedelli olarak gerçekleştirilecektir." | `olumlu` | 0 | Tablo: sermaye artırımı (stratejik ortak istisnası) |
+| 17 | "Şirketimizin %60 oranındaki hakim ortağı paylarının tamamını W Holding'e devretmiştir." | `notr` | 1 | Tablo: kontrol değişimi |
 
 ## 6. `belirsiz` bayrağı
 
@@ -161,15 +165,33 @@ Belirsiz işaretlenen duyurular silinmez; ayrıca raporlanır ve kılavuzun gün
 - Nihai etiket, iki etiketten biri olmak zorunda değildir.
 - `gerekce` sütununa hangi kurala dayanıldığı yazılır. Kılavuzun cevap vermediği durumlar **"kılavuz eksik"** diye işaretlenir ve bir sonraki sürümde ele alınır.
 
-## 9. Pilotta karara bağlanacak sorular
+## 9. Ekip kararları
 
-1. ~~Kâr payı~~ → **karara bağlandı (v0.2):** dağıtım kararı / önerisi `olumlu`.
-2. **Sermaye artırımı:** bedelli artırım → **karara bağlandı (v0.2):** içeriğe göre `olumsuz` veya `notr`. **Açık:** bedelsiz artırım `notr` mu?
-3. ~~Pay geri alım~~ → **karara bağlandı (v0.2):** `olumlu`.
-4. **K4 eşikleri:** %1 ve %5 sınırları pilot örneklerinde makul sonuç veriyor mu?
-5. **Niyet aşaması (K5):** yönlü etiket + belirsiz mi, yoksa doğrudan `notr` mu?
-6. **Ekler:** asıl bilginin yalnızca ekte olduğu durumlarda ek okunmalı mı? (Öneri: evet, kısa ekler okunur; uzun finansal tablolar okunmaz.)
-7. `endeks` alanının ölçek göstergesi olarak kullanılması etiketleyicileri yanlı kılıyor mu?
+Taslak aşamasında açık kalan sorular ekip tarafından aşağıdaki gibi karara bağlanmıştır. Kararlar yukarıdaki kurallara ve tabloya işlenmiştir.
+
+| Konu | Karar | Sürüm |
+|---|---|---|
+| Kâr payı dağıtımı | `olumlu` | 0.2 |
+| Kâr payı dağıtılmaması | Zarar nedeniyle `olumsuz`; diğer gerekçelerle veya gerekçesiz `notr` | 0.3 |
+| Pay geri alım | `olumlu`; süresi dolan programın bitişi `notr`, erken iptali `olumsuz` | 0.2 / 0.3 |
+| Bedelli sermaye artırımı | İçeriğe göre `olumsuz` veya `notr`; tek istisna stratejik yatırımcıya tahsisli artırım (`olumlu`) | 0.2 / 0.3 |
+| Bedelsiz sermaye artırımı | `olumlu` | 0.3 |
+| Zarar mahsubu için sermaye azaltımı | `olumsuz` | 0.3 |
+| Önem eşikleri (K4) | %1 altı önemsiz, %5 ve üzeri önemli, arası bağlama göre | 0.3 |
+| Oran yoksa ölçek göstergesi | `endeks` alanı kaba gösterge olarak kullanılır | 0.3 |
+| Niyet aşaması (K5) | Yönlü etiket + `belirsiz = 1` | 0.3 |
+| Ekler | Tüm ekler okunur | 0.3 |
+| Zararın azalması | `olumlu` + `belirsiz = 1` | 0.3 |
+| Önemli dava açılması | `olumsuz` + `belirsiz = 1` | 0.3 |
+| Gerekçesiz ani üst düzey istifa | `notr` | 0.3 |
+| Önemli tutarda kredi / tahvil ihracı | `olumlu` | 0.3 |
+| Kredi notu aynı, görünüm değişti | Görünümün yönüne göre | 0.3 |
+| Önemli satın alma | `olumlu` | 0.3 |
+| Varlık / iştirak satışı (kâr-zarar belirtilmemiş) | `olumlu` | 0.3 |
+| Yatırım teşvik belgesi | `olumlu` | 0.3 |
+| Hakim ortağın çıkışı / kontrol değişimi | `notr` + `belirsiz = 1` | 0.3 |
+| Sözleşmenin yenilenmesi / uzatılması | Önemli tutar artışıyla `olumlu`, aynı tutarla `notr` | 0.3 |
+| Bağlı ortaklık / iştirake sermaye konulması | `olumlu` | 0.3 |
 
 ## Değişiklik kaydı
 
@@ -177,3 +199,4 @@ Belirsiz işaretlenen duyurular silinmez; ayrıca raporlanır ve kılavuzun gün
 |---|---|---|
 | 0.1 | 29.11.2026 | İlk taslak; öneri belgesindeki etiket tanımları temel alındı |
 | 0.2 | 29.11.2026 | Ekip kararları: kâr payı dağıtımı `olumlu`; pay geri alım `olumlu`; bedelli sermaye artırımı içeriğe göre `olumsuz` veya `notr` (hiçbir durumda `olumlu` değil). Örnek 11–14 eklendi. |
+| 0.3 | 29.11.2026 | Ekibe sorulan 20 karar sorusu yanıtlandı; tüm açık sorular karara bağlandı (Bölüm 9); karar tablosu güncellendi, örnek 15–17 eklendi, tüm ekler okunur kuralı eklendi |
