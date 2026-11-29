@@ -45,6 +45,7 @@ Deney kuralları: [docs/DENEY_PROTOKOLU.md](docs/DENEY_PROTOKOLU.md)
 
 - [Sistem mimarisi ve UML diyagramları](docs/MIMARI.md)
 - [Deney protokolü](docs/DENEY_PROTOKOLU.md)
+- [Pilot veri toplama rehberi](docs/VERI_TOPLAMA.md)
 - [Kurulum](docs/KURULUM.md)
 - [Çalışma kuralları](docs/CALISMA_KURALLARI.md)
 
