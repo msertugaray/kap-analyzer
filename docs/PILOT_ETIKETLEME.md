@@ -4,15 +4,17 @@
 
 | Rol | Pilot |
 |---|---|
-| Etiketleyici A | Helen |
-| Etiketleyici B | Sertuğ |
+| Etiketleyici A | Sertuğ |
+| Etiketleyici B | Claude (LLM; karşılaştırılan modeller arasında değil) |
 | Hakem | Alper |
+
+> **Yöntem notu (30.11.2026):** Pilotta ikinci insan etiketleyici bulunamadığı için Etiketleyici B olarak bir LLM (Anthropic Claude) kullanılmıştır. Claude, çalışmada karşılaştırılan modeller (TF-IDF tabanlı modeller, BERTurk, ChatGPT) arasında yer almaz. Claude'un etiketleri Etiketleyici A etiketlemeyi tamamlayana kadar A'ya gösterilmemiştir. Bu nedenle pilot kappa değeri insan–LLM uyumunu ölçer. Olası sınırlılık: LLM'lerin hataları birbirine benzeyebileceğinden, referans etiketlerin bir kısmının LLM kaynaklı olması karşılaştırılan LLM'i görece avantajlı gösterebilir. Ana etiketleme aşamasında (İP2) iki insan etiketleyici planlanmaktadır. Bu tasarım değişikliği danışmana bildirilecektir.
 
 ## 1. Etiketleme dosyalarını üret (koordinatör)
 
 ```bash
 python -m kap_analyzer.araclar.etiket_paketi data/raw/pilot/duyurular_pilot.csv \
-    --parti pilot --etiketleyici Helen --etiketleyici Sertug -o data/labels/pilot
+    --parti pilot --etiketleyici Sertug --etiketleyici Claude -o data/labels/pilot
 ```
 
 Her etiketleyici için `etiket_<isim>.xlsx` oluşur:
@@ -33,7 +35,7 @@ Her etiketleyici için `etiket_<isim>.xlsx` oluşur:
 ## 3. Uyumu ölç ve hakem dosyasını üret (koordinatör)
 
 ```bash
-python -m kap_analyzer.araclar.kappa uyum data/labels/pilot/etiket_helen.xlsx data/labels/pilot/etiket_sertug.xlsx \
+python -m kap_analyzer.araclar.kappa uyum data/labels/pilot/etiket_sertug.xlsx data/labels/pilot/etiket_claude.xlsx \
     --duyurular data/raw/pilot/duyurular_pilot.csv --hakem-dosyasi data/labels/pilot/hakem.xlsx
 ```
 
@@ -48,7 +50,7 @@ python -m kap_analyzer.araclar.kappa uyum data/labels/pilot/etiket_helen.xlsx da
 ## 5. Referans etiketleri üret (koordinatör)
 
 ```bash
-python -m kap_analyzer.araclar.kappa referans data/labels/pilot/etiket_helen.xlsx data/labels/pilot/etiket_sertug.xlsx \
+python -m kap_analyzer.araclar.kappa referans data/labels/pilot/etiket_sertug.xlsx data/labels/pilot/etiket_claude.xlsx \
     data/labels/pilot/hakem.xlsx -o data/labels/pilot/referans.csv
 ```
 

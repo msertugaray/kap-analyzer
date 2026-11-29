@@ -68,6 +68,6 @@ Rol dağılımı örneği:
 
 | Parti | Etiketleyici A | Etiketleyici B | Hakem |
 |---|---|---|---|
-| pilot | Helen | Sertuğ | Alper |
+| pilot | Sertuğ | Claude (LLM, bkz. PILOT_ETIKETLEME.md) | Alper |
 | parti_01 | Sertuğ | Alper | Helen |
 | parti_02 | Alper | Helen | Sertuğ |
