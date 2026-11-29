@@ -47,6 +47,7 @@ Deney kuralları: [docs/DENEY_PROTOKOLU.md](docs/DENEY_PROTOKOLU.md)
 - [Etiketleme kılavuzu](docs/ETIKETLEME_KILAVUZU.md)
 - [Deney protokolü](docs/DENEY_PROTOKOLU.md)
 - [Pilot veri toplama rehberi](docs/VERI_TOPLAMA.md)
+- [Pilot etiketleme süreci](docs/PILOT_ETIKETLEME.md)
 - [Kurulum](docs/KURULUM.md)
 - [Çalışma kuralları](docs/CALISMA_KURALLARI.md)
 

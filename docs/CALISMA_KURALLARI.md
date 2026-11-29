@@ -52,8 +52,8 @@ Her parti için `data/labels/<parti>/` klasörü açılır (örnek: `data/labels
 
 | Dosya | Kim doldurur | Sütunlar |
 |---|---|---|
-| `etiket_<isim>.csv` | Etiketleyici (2 kişi, ayrı dosyalar) | `bildirim_id, etiket, belirsiz, dayanak, not` |
-| `hakem.csv` | Üçüncü kişi | `bildirim_id, nihai_etiket, gerekce` |
+| `etiket_<isim>.xlsx` | Etiketleyici (2 kişi, ayrı dosyalar; `etiket_paketi` scripti üretir) | `bildirim_id, etiket, belirsiz, dayanak, not` |
+| `hakem.xlsx` | Üçüncü kişi (`kappa uyum` scripti üretir) | `bildirim_id, nihai_etiket, gerekce` |
 
 - `etiket`: `olumlu`, `olumsuz` veya `notr`
 - `belirsiz`: emin olunmayan durumlarda `1`, aksi halde `0`
@@ -61,6 +61,8 @@ Her parti için `data/labels/<parti>/` klasörü açılır (örnek: `data/labels
 - Kappa hesaplanana kadar diğer etiketleyicinin dosyası **açılmaz**.
 - Hakem yalnızca iki etiketin farklı olduğu satırları değerlendirir ve gerekçesini yazar.
 - Parti bittikten sonra dosyalar değiştirilmez. Kılavuz revizyonu sonrası yeniden etiketleme yeni bir parti olarak açılır.
+
+Adım adım süreç: [PILOT_ETIKETLEME.md](PILOT_ETIKETLEME.md)
 
 Rol dağılımı örneği:
 
