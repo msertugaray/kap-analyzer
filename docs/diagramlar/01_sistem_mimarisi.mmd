@@ -1,0 +1,42 @@
+flowchart TD
+    KAP[("KAP<br/>kap.org.tr")]
+
+    subgraph VERI["1 · Veri katmanı (İP2)"]
+        direction LR
+        TOPLA["Toplayıcı<br/><i>collector</i>"] --> TEMIZ["Temizleme ve<br/>tekrar ayıklama<br/><i>preprocess</i>"] --> DB[("Veri deposu<br/>CSV / Parquet")]
+    end
+
+    subgraph ETIKET["2 · Etiketleme katmanı (İP1–İP2)"]
+        direction LR
+        KILAVUZ[/"Etiketleme<br/>kılavuzu"/] -.-> ETK["Etiketleyici A + B<br/>bağımsız"] --> KAPPA{"Cohen kappa<br/>≥ 0,70 ?"}
+        KAPPA -- evet --> HAKEM["Hakem<br/>uyuşmazlıkları çözer"]
+        KAPPA -- hayır --> REV["Kılavuz revizyonu"] -.-> KILAVUZ
+    end
+
+    BOL["Zaman sıralı bölme · %60 eğitim / %20 doğrulama / %20 test · dondurulur"]
+
+    subgraph MODEL["3 · Model katmanı (İP3–İP4)"]
+        direction LR
+        ML["Geleneksel ML<br/>TF-IDF + LR / SVM"]
+        BERT["BERTurk<br/>ince ayar · Colab"]
+        LLM["LLM<br/>zero-shot / few-shot"]
+    end
+
+    subgraph DEG["4 · Değerlendirme katmanı (İP5)"]
+        direction LR
+        MET["Metrikler<br/>macro-F1 · sınıf bazlı"] --> IST["Bootstrap %95 GA<br/>McNemar"] --> HATA["Hata analizi<br/>süre / maliyet"]
+    end
+
+    UI["Streamlit arayüzü"]
+
+    KAP --> TOPLA
+    DB --> ETK
+    HAKEM --> BOL
+    BOL --> ML & BERT & LLM
+    ML & BERT & LLM --> MET
+    HATA --> UI
+
+    classDef dis fill:#f4f4f4,stroke:#888
+    classDef kritik fill:#fff4e5,stroke:#c77d00
+    class KAP,UI dis
+    class BOL,KAPPA kritik

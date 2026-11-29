@@ -11,7 +11,7 @@ python --version
 git --version
 ```
 
-- Python **3.11 veya 3.12** görmelisin. Yoksa python.org'dan 3.11 sürümünü indir. Kurulumda **"Add python.exe to PATH"** kutusunu işaretle.
+- Python **3.11 veya 3.12** görmelisin (`py --list` ile kurulu sürümlere de bakabilirsin). Yoksa python.org'dan 3.12 sürümünü indir. Kurulumda **"Add python.exe to PATH"** kutusunu işaretle.
 - Bilgisayarda Anaconda varsa `python` komutu Anaconda'nın Python'unu gösterebilir. Bu sorun değil, sürüm 3.11 veya 3.12 olduğu sürece venv ile çalışır. Anaconda terminali yerine normal PowerShell kullan ve `(base)` yazısı görüyorsan önce `conda deactivate` çalıştır.
 - Git yoksa git-scm.com'dan kur. Kurulumdan sonra terminali kapatıp yeniden aç.
 
@@ -35,8 +35,12 @@ cd kap-analyzer
 ## 3. Sanal ortamı oluştur
 
 ```bash
-python -m venv .venv
+py -3.12 -m venv .venv
 ```
+
+> **Neden `python` değil de `py -3.12`?** Windows'ta `python` komutu çoğu zaman gerçek Python yerine Microsoft Store kısayoluna (`AppData\Local\Microsoft\WindowsApps\python.exe`) gider ve "Python bulunamadı" hatası verir. `py` başlatıcısı yüklü gerçek Python'u bulur. Hangi sürümlerin kurulu olduğunu `py --list` ile görebilirsin. Torch ile uyum için **3.12** kullanıyoruz; yoksa 3.11 de olur.
+>
+> Kısayolu tamamen kapatmak için: **Ayarlar → Uygulamalar → Gelişmiş uygulama ayarları → Uygulama yürütme diğer adları** → "python.exe" ve "python3.exe" satırlarını **Kapalı** yap.
 
 Bu komut proje klasöründe `.venv` adında bir klasör oluşturur. Bu klasör git'e gönderilmez.
 

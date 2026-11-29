@@ -41,6 +41,13 @@ Ayrıntılı kurallar: `docs/ETIKETLEME_KILAVUZU.md` (İP1'de hazırlanacak).
 
 Deney kuralları: [docs/DENEY_PROTOKOLU.md](docs/DENEY_PROTOKOLU.md)
 
+## Dokümanlar
+
+- [Sistem mimarisi ve UML diyagramları](docs/MIMARI.md)
+- [Deney protokolü](docs/DENEY_PROTOKOLU.md)
+- [Kurulum](docs/KURULUM.md)
+- [Çalışma kuralları](docs/CALISMA_KURALLARI.md)
+
 ## İş paketleri
 
 | İP | İş | Koordinasyon | Ay |
