@@ -1,0 +1,33 @@
+# Sanal ortam
+.venv/
+venv/
+env/
+
+# API anahtarları ve gizli ayarlar — ASLA git'e gönderme
+.env
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Veri — public depoda ham KAP içeriği ve büyük dosyalar tutulmaz
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Model çıktıları (BERTurk ağırlıkları büyüktür)
+models/
+*.safetensors
+*.bin
+
+# Editör ve işletim sistemi
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

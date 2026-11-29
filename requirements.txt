@@ -1,0 +1,32 @@
+# Veri işleme
+pandas>=2.0
+numpy>=1.26
+
+# Veri toplama ve temizleme
+requests>=2.31
+beautifulsoup4>=4.12
+lxml>=5.0
+pdfplumber>=0.11
+
+# Geleneksel ML (TF-IDF, lojistik regresyon, doğrusal SVM, metrikler, Cohen kappa)
+scikit-learn>=1.4
+
+# İstatistiksel testler (McNemar, bootstrap)
+statsmodels>=0.14
+scipy>=1.11
+
+# BERTurk ince ayarı
+# Not: Yerelde GPU yoksa eğitim Google Colab'da yapılır. torch kurulumu büyük
+# olduğu için yerelde gerekmiyorsa bu üç satırı atlayabilirsiniz.
+torch>=2.2
+transformers>=4.40
+datasets>=2.19
+
+# Arayüz prototipi
+streamlit>=1.35
+
+# Yardımcılar
+python-dotenv>=1.0
+tqdm>=4.66
+jupyter>=1.0
+pytest>=8.0
