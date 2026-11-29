@@ -1,5 +1,5 @@
 flowchart TD
-    A([Parti hazır<br/>örn. 50 duyuru]) --> B[Roller atanır<br/>A, B etiketleyici, C hakem]
+    A([Parti hazır<br/>pilot: 50–100 duyuru]) --> B[Roller atanır<br/>A, B etiketleyici, C hakem]
     B --> C1[A bağımsız etiketler<br/>etiket_A.csv]
     B --> C2[B bağımsız etiketler<br/>etiket_B.csv]
     C1 --> D[Cohen kappa hesaplanır]
@@ -7,12 +7,16 @@ flowchart TD
     D --> E{kappa ≥ 0,70 ?}
     E -- Hayır --> F[Uyuşmazlıklar birlikte incelenir]
     F --> G[Kılavuz revize edilir<br/>sürüm numarası artar]
-    G --> H[Yeni parti olarak<br/>yeniden etiketleme]
+    G --> H[İlgili bölüm yeni parti<br/>olarak yeniden etiketlenir]
     H --> B
-    E -- Evet --> I[Hakem yalnızca farklı<br/>etiketleri değerlendirir<br/>hakem.csv]
-    I --> J[Nihai etiket ve gerekçe]
+    E -- Evet --> S{A ve B aynı<br/>etiketi mi verdi?}
+    S -- Evet --> U[Ortak etiket<br/>nihai etiket olur]
+    S -- Hayır --> I[Hakem gerekçeli<br/>nihai etiketi verir<br/>hakem.csv]
+    U --> J[Referans etiket]
+    I --> J
     J --> K{Belirsiz olarak<br/>işaretli mi?}
-    K -- Evet --> L[Belirsiz vakalar<br/>ayrıca raporlanır]
+    K -- Evet --> L[Belirsiz vaka olarak<br/>ayrıca raporlanır]
     K -- Hayır --> M([Referans veri kümesine eklenir])
     L --> M
+    M -.-> X[Uzman kontrolü<br/>rastgele %10–15 alt küme<br/>uzman sağlanırsa]
     M --> N[Roller bir sonraki parti<br/>için döndürülür]

@@ -9,8 +9,9 @@ flowchart TD
     subgraph ETIKET["2 · Etiketleme katmanı (İP1–İP2)"]
         direction LR
         KILAVUZ[/"Etiketleme<br/>kılavuzu"/] -.-> ETK["Etiketleyici A + B<br/>bağımsız"] --> KAPPA{"Cohen kappa<br/>≥ 0,70 ?"}
-        KAPPA -- evet --> HAKEM["Hakem<br/>uyuşmazlıkları çözer"]
+        KAPPA -- evet --> HAKEM["Referans etiket<br/>uzlaşı veya hakem"]
         KAPPA -- hayır --> REV["Kılavuz revizyonu"] -.-> KILAVUZ
+        HAKEM -.-> UZM["Uzman kontrolü<br/>%10–15 · sağlanırsa"]
     end
 
     BOL["Zaman sıralı bölme · %60 eğitim / %20 doğrulama / %20 test · dondurulur"]
@@ -24,7 +25,7 @@ flowchart TD
 
     subgraph DEG["4 · Değerlendirme katmanı (İP5)"]
         direction LR
-        MET["Metrikler<br/>macro-F1 · sınıf bazlı"] --> IST["Bootstrap %95 GA<br/>McNemar"] --> HATA["Hata analizi<br/>süre / maliyet"]
+        MET["Metrikler<br/>macro-F1 · sınıf bazlı"] --> IST["Bootstrap %95 GA<br/>McNemar"] --> HATA["Hata analizi<br/>süre / maliyet<br/>kirlenme alt kümesi"]
     end
 
     UI["Streamlit arayüzü"]
@@ -38,5 +39,5 @@ flowchart TD
 
     classDef dis fill:#f4f4f4,stroke:#888
     classDef kritik fill:#fff4e5,stroke:#c77d00
-    class KAP,UI dis
+    class KAP,UI,UZM dis
     class BOL,KAPPA kritik
