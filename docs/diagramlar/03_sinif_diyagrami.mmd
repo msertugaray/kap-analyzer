@@ -1,0 +1,128 @@
+classDiagram
+    direction LR
+
+    class Duyuru {
+        +str bildirim_id
+        +str sirket_kodu
+        +datetime yayin_zamani
+        +str kategori
+        +str konu
+        +str baslik
+        +str metin
+        +str url
+    }
+
+    class KapToplayici {
+        +listele(baslangic, bitis) list~str~
+        +indir(bildirim_id) Duyuru
+        -ham_kaydet(bildirim_id, html)
+    }
+
+    class Temizleyici {
+        +temizle(Duyuru) Duyuru
+        +kisisel_veri_ayikla(str) str
+        +tekrarlari_bul(list~Duyuru~) list~tuple~
+    }
+
+    class Etiket {
+        +str bildirim_id
+        +str etiketleyici
+        +Sinif etiket
+        +bool belirsiz
+        +str not
+    }
+
+    class Sinif {
+        <<enumeration>>
+        OLUMLU
+        OLUMSUZ
+        NOTR
+    }
+
+    class EtiketPartisi {
+        +str parti_adi
+        +str kilavuz_surumu
+        +kappa() float
+        +uyusmazliklar() list~str~
+        +nihai_etiketler() DataFrame
+    }
+
+    class VeriBolucu {
+        +float egitim_orani
+        +float dogrulama_orani
+        +bol(DataFrame) Bolme
+        +dondur(yol)
+    }
+
+    class Siniflandirici {
+        <<abstract>>
+        +str ad
+        +egit(X, y)*
+        +tahmin_et(list~str~)* list~Sinif~
+    }
+
+    class TfidfLojistik {
+        +TfidfVectorizer vektorlestirici
+        +float C
+        +str sinif_agirligi
+    }
+    class TfidfSVM {
+        +TfidfVectorizer vektorlestirici
+        +float C
+        +str sinif_agirligi
+    }
+    class Bolme {
+        +DataFrame egitim
+        +DataFrame dogrulama
+        +DataFrame test
+    }
+    class BERTurkSiniflandirici {
+        +str model_adi
+        +float ogrenme_orani
+        +int epoch
+    }
+    class LLMSiniflandirici {
+        +str model_surumu
+        +str istem
+        +list few_shot_ornekleri
+        +float sicaklik
+    }
+
+    class Deney {
+        +str deney_id
+        +str commit
+        +int seed
+        +dict ayarlar
+        +calistir(Siniflandirici, Bolme) Sonuc
+    }
+
+    class Sonuc {
+        +list~Sinif~ tahminler
+        +float sure_sn
+        +float tahmini_maliyet
+    }
+
+    class Degerlendirici {
+        +macro_f1(Sonuc) float
+        +sinif_bazli(Sonuc) DataFrame
+        +karisiklik_matrisi(Sonuc) ndarray
+        +bootstrap_fark(Sonuc, Sonuc) tuple
+        +mcnemar(Sonuc, Sonuc) float
+        +hata_analizi(Sonuc) DataFrame
+    }
+
+    KapToplayici ..> Duyuru : üretir
+    Temizleyici ..> Duyuru : dönüştürür
+    EtiketPartisi "1" o-- "*" Etiket
+    Etiket --> Sinif
+    Etiket --> Duyuru
+    VeriBolucu ..> EtiketPartisi : nihai etiketleri kullanır
+    VeriBolucu ..> Bolme : üretir
+    Deney --> Bolme
+    Siniflandirici <|-- TfidfLojistik
+    Siniflandirici <|-- TfidfSVM
+    Siniflandirici <|-- BERTurkSiniflandirici
+    Siniflandirici <|-- LLMSiniflandirici
+    Deney --> Siniflandirici
+    Deney ..> Sonuc : üretir
+    Degerlendirici ..> Sonuc : değerlendirir

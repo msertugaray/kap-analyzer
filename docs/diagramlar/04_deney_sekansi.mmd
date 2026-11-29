@@ -1,0 +1,36 @@
+sequenceDiagram
+    autonumber
+    actor A as Araştırmacı
+    participant D as Deney
+    participant B as VeriBolucu
+    participant M as Siniflandirici
+    participant G as Degerlendirici
+    participant K as Deney kaydı
+
+    A->>D: deney tanımla (model, ayarlar, seed=42)
+    D->>B: dondurulmuş bölmeyi yükle
+    B-->>D: eğitim / doğrulama / test
+
+    rect rgba(120,120,120,0.08)
+    note over D,M: Ayar seçimi — yalnızca doğrulama kümesi
+    loop her aday ayar / istem
+        D->>M: egit(eğitim)
+        D->>M: tahmin_et(doğrulama)
+        M-->>D: tahminler
+        D->>G: macro_f1(doğrulama)
+        G-->>D: skor
+    end
+    D->>D: en iyi ayarı / istemi sabitle
+    end
+
+    rect rgba(200,80,60,0.08)
+    note over D,M: Test kümesi — tek seferlik
+    D->>M: tahmin_et(test)
+    M-->>D: tahminler + süre + maliyet
+    end
+
+    D->>G: metrikler, karışıklık matrisi
+    G-->>D: Sonuc
+    D->>K: tarih, commit, model sürümü, ayarlar, sonuç
+    A->>G: modeller arası karşılaştırma
+    G-->>A: bootstrap %95 GA, McNemar p-değeri

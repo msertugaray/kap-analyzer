@@ -1,0 +1,54 @@
+// UML kullanım durumu diyagramı — KAP Analyzer
+// Üretmek için: dot -Tpng -Gdpi=200 06_kullanim_durumlari.dot -o 06_kullanim_durumlari.png
+digraph KullanimDurumlari {
+    rankdir=LR;
+    graph [fontname="Arial", fontsize=13, nodesep=0.35, ranksep=1.1, pad=0.3];
+    node  [fontname="Arial", fontsize=12];
+    edge  [arrowhead=none, color="#555555", fontname="Arial"];
+
+    // Aktörler
+    node [shape=none, labelloc=b, height=0.9, fontsize=13];
+    Etiketleyici [label="🯅\nEtiketleyici"];
+    Hakem        [label="🯅\nHakem"];
+    Arastirmaci  [label="🯅\nAraştırmacı"];
+    Danisman     [label="🯅\nDanışman"];
+
+    subgraph cluster_sistem {
+        label="KAP Analyzer";
+        labeljust=c;
+        style="rounded";
+        color="#777777";
+        fillcolor="#fafafa";
+        style="rounded,filled";
+        node [shape=ellipse, style=filled, fillcolor="#eeeeee", color="#777777", height=0.5];
+
+        U1 [label="Duyuruları topla\nve temizle"];
+        U2 [label="Duyuru etiketle"];
+        U3 [label="Uyuşmazlığı çöz"];
+        U4 [label="Uyumu (kappa) ölç"];
+        U5 [label="Veriyi zaman sıralı böl"];
+        U6 [label="Geleneksel ML /\nBERTurk eğit"];
+        U7 [label="LLM deneyi çalıştır"];
+        U8 [label="Modelleri karşılaştır"];
+        U9 [label="Sonuçları arayüzde incele"];
+        U10 [label="Kılavuzu onayla"];
+    }
+
+    Etiketleyici -> U2;
+    Hakem        -> U3;
+    Arastirmaci  -> U1;
+    Arastirmaci  -> U4;
+    Arastirmaci  -> U5;
+    Arastirmaci  -> U6;
+    Arastirmaci  -> U7;
+    Arastirmaci  -> U8;
+    Arastirmaci  -> U9;
+    Danisman     -> U9;
+    Danisman     -> U10;
+
+    // include ilişkileri
+    edge [style=dashed, arrowhead=open, fontsize=10, fontcolor="#555555", fontname="Arial"];
+    U8 -> U6 [label="«include»", constraint=false];
+    U8 -> U7 [label="«include»", constraint=false];
+    U3 -> U2 [label="«include»", constraint=false];
+}
