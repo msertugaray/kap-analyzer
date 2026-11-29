@@ -52,11 +52,12 @@ Her parti için `data/labels/<parti>/` klasörü açılır (örnek: `data/labels
 
 | Dosya | Kim doldurur | Sütunlar |
 |---|---|---|
-| `etiket_<isim>.csv` | Etiketleyici (2 kişi, ayrı dosyalar) | `bildirim_id, etiket, belirsiz, not` |
+| `etiket_<isim>.csv` | Etiketleyici (2 kişi, ayrı dosyalar) | `bildirim_id, etiket, belirsiz, dayanak, not` |
 | `hakem.csv` | Üçüncü kişi | `bildirim_id, nihai_etiket, gerekce` |
 
 - `etiket`: `olumlu`, `olumsuz` veya `notr`
 - `belirsiz`: emin olunmayan durumlarda `1`, aksi halde `0`
+- `dayanak`: kararı veren kılavuz kuralı (örn. `K4`, `tablo:dava`); bkz. [ETIKETLEME_KILAVUZU.md](ETIKETLEME_KILAVUZU.md)
 - Kappa hesaplanana kadar diğer etiketleyicinin dosyası **açılmaz**.
 - Hakem yalnızca iki etiketin farklı olduğu satırları değerlendirir ve gerekçesini yazar.
 - Parti bittikten sonra dosyalar değiştirilmez. Kılavuz revizyonu sonrası yeniden etiketleme yeni bir parti olarak açılır.

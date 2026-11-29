@@ -28,7 +28,7 @@ Etiket, gerçekleşen hisse fiyatı yönüne göre **değil**, duyuru içeriğin
 | Olumsuz | Potansiyel zarar veya risk |
 | Nötr | Açık yön taşımayan veya yeterli bağlam sunmayan bildirim |
 
-Ayrıntılı kurallar: `docs/ETIKETLEME_KILAVUZU.md` (İP1'de hazırlanacak).
+Ayrıntılı kurallar: [docs/ETIKETLEME_KILAVUZU.md](docs/ETIKETLEME_KILAVUZU.md) (sürüm 0.1, pilot öncesi taslak).
 
 ## Yöntem özeti
 
@@ -44,6 +44,7 @@ Deney kuralları: [docs/DENEY_PROTOKOLU.md](docs/DENEY_PROTOKOLU.md)
 ## Dokümanlar
 
 - [Sistem mimarisi ve UML diyagramları](docs/MIMARI.md)
+- [Etiketleme kılavuzu](docs/ETIKETLEME_KILAVUZU.md)
 - [Deney protokolü](docs/DENEY_PROTOKOLU.md)
 - [Pilot veri toplama rehberi](docs/VERI_TOPLAMA.md)
 - [Kurulum](docs/KURULUM.md)
