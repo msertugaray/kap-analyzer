@@ -10,6 +10,7 @@ classDiagram
         +str baslik
         +str metin
         +str url
+        +bool tekrar_mi
     }
 
     class KapToplayici {
@@ -39,6 +40,13 @@ classDiagram
         NOTR
     }
 
+    class HakemKarari {
+        +str bildirim_id
+        +str hakem
+        +Sinif nihai_etiket
+        +str gerekce
+    }
+
     class EtiketPartisi {
         +str parti_adi
         +str kilavuz_surumu
@@ -46,6 +54,7 @@ classDiagram
         +uyusmazliklar() list~str~
         +nihai_etiketler() DataFrame
     }
+    note for EtiketPartisi "nihai etiket = ortak etiket<br/>veya hakem kararı" 
 
     class VeriBolucu {
         +float egitim_orani
@@ -81,6 +90,7 @@ classDiagram
         +float ogrenme_orani
         +int epoch
     }
+    note for LLMSiniflandirici "zero-shot: egit() eğitim yapmaz<br/>few-shot: örnekleri yalnızca<br/>eğitim kümesinden seçer" 
     class LLMSiniflandirici {
         +str model_surumu
         +str istem
@@ -109,11 +119,14 @@ classDiagram
         +bootstrap_fark(Sonuc, Sonuc) tuple
         +mcnemar(Sonuc, Sonuc) float
         +hata_analizi(Sonuc) DataFrame
+        +kirlenme_alt_kumesi(Sonuc, date) float
     }
 
     KapToplayici ..> Duyuru : üretir
     Temizleyici ..> Duyuru : dönüştürür
-    EtiketPartisi "1" o-- "*" Etiket
+    EtiketPartisi "1" *-- "2..*" Etiket
+    EtiketPartisi "1" *-- "0..*" HakemKarari
+    HakemKarari --> Sinif
     Etiket --> Sinif
     Etiket --> Duyuru
     VeriBolucu ..> EtiketPartisi : nihai etiketleri kullanır

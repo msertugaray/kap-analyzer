@@ -20,8 +20,9 @@ flowchart TD
     subgraph ETIKET["2 · Etiketleme katmanı (İP1–İP2)"]
         direction LR
         KILAVUZ[/"Etiketleme<br/>kılavuzu"/] -.-> ETK["Etiketleyici A + B<br/>bağımsız"] --> KAPPA{"Cohen kappa<br/>≥ 0,70 ?"}
-        KAPPA -- evet --> HAKEM["Hakem<br/>uyuşmazlıkları çözer"]
+        KAPPA -- evet --> HAKEM["Referans etiket<br/>uzlaşı veya hakem"]
         KAPPA -- hayır --> REV["Kılavuz revizyonu"] -.-> KILAVUZ
+        HAKEM -.-> UZM["Uzman kontrolü<br/>%10–15 · sağlanırsa"]
     end
 
     BOL["Zaman sıralı bölme · %60 eğitim / %20 doğrulama / %20 test · dondurulur"]
@@ -35,7 +36,7 @@ flowchart TD
 
     subgraph DEG["4 · Değerlendirme katmanı (İP5)"]
         direction LR
-        MET["Metrikler<br/>macro-F1 · sınıf bazlı"] --> IST["Bootstrap %95 GA<br/>McNemar"] --> HATA["Hata analizi<br/>süre / maliyet"]
+        MET["Metrikler<br/>macro-F1 · sınıf bazlı"] --> IST["Bootstrap %95 GA<br/>McNemar"] --> HATA["Hata analizi<br/>süre / maliyet<br/>kirlenme alt kümesi"]
     end
 
     UI["Streamlit arayüzü"]
@@ -49,7 +50,7 @@ flowchart TD
 
     classDef dis fill:#f4f4f4,stroke:#888
     classDef kritik fill:#fff4e5,stroke:#c77d00
-    class KAP,UI dis
+    class KAP,UI,UZM dis
     class BOL,KAPPA kritik
 ```
 
@@ -64,11 +65,11 @@ Turuncu kutular deneyin geçerliliği için kritik noktalardır: kappa eşiği e
 
 ## 2. Etiketleme süreci
 
-Her parti iki kişi tarafından bağımsız etiketlenir, üçüncü kişi uyuşmazlıkları çözer. Kappa eşiğin altında kalırsa kılavuz revize edilir ve parti yeniden etiketlenir.
+Her parti iki kişi tarafından bağımsız etiketlenir. İki etiketleyici aynı etiketi verdiyse bu etiket doğrudan referans etiket olur; farklıysa üçüncü kişi (hakem) gerekçeli nihai etiketi verir. Kappa eşiğin altında kalırsa kılavuz revize edilir ve ilgili bölüm yeniden etiketlenir. Uzman desteği sağlanırsa referans kümeden rastgele %10–15'lik bir alt küme ayrıca kontrol edilir.
 
 ```mermaid
 flowchart TD
-    A([Parti hazır<br/>örn. 50 duyuru]) --> B[Roller atanır<br/>A, B etiketleyici, C hakem]
+    A([Parti hazır<br/>pilot: 50–100 duyuru]) --> B[Roller atanır<br/>A, B etiketleyici, C hakem]
     B --> C1[A bağımsız etiketler<br/>etiket_A.csv]
     B --> C2[B bağımsız etiketler<br/>etiket_B.csv]
     C1 --> D[Cohen kappa hesaplanır]
@@ -76,14 +77,18 @@ flowchart TD
     D --> E{kappa ≥ 0,70 ?}
     E -- Hayır --> F[Uyuşmazlıklar birlikte incelenir]
     F --> G[Kılavuz revize edilir<br/>sürüm numarası artar]
-    G --> H[Yeni parti olarak<br/>yeniden etiketleme]
+    G --> H[İlgili bölüm yeni parti<br/>olarak yeniden etiketlenir]
     H --> B
-    E -- Evet --> I[Hakem yalnızca farklı<br/>etiketleri değerlendirir<br/>hakem.csv]
-    I --> J[Nihai etiket ve gerekçe]
+    E -- Evet --> S{A ve B aynı<br/>etiketi mi verdi?}
+    S -- Evet --> U[Ortak etiket<br/>nihai etiket olur]
+    S -- Hayır --> I[Hakem gerekçeli<br/>nihai etiketi verir<br/>hakem.csv]
+    U --> J[Referans etiket]
+    I --> J
     J --> K{Belirsiz olarak<br/>işaretli mi?}
-    K -- Evet --> L[Belirsiz vakalar<br/>ayrıca raporlanır]
+    K -- Evet --> L[Belirsiz vaka olarak<br/>ayrıca raporlanır]
     K -- Hayır --> M([Referans veri kümesine eklenir])
     L --> M
+    M -.-> X[Uzman kontrolü<br/>rastgele %10–15 alt küme<br/>uzman sağlanırsa]
     M --> N[Roller bir sonraki parti<br/>için döndürülür]
 ```
 
@@ -95,7 +100,7 @@ Kaynak: `diagramlar/06_kullanim_durumlari.dot` (Graphviz).
 
 ## 4. Sınıf diyagramı
 
-Dört model aynı `Siniflandirici` arayüzünü uygular. Böylece `Deney` ve `Degerlendirici` sınıfları hangi modelin çalıştığını bilmeden hepsini aynı şekilde eğitir, test eder ve karşılaştırır. Bu, deney protokolündeki "aynı koşullarda karşılaştırma" ilkesinin kod karşılığıdır.
+Dört model aynı `Siniflandirici` arayüzünü uygular (zero-shot LLM'de `egit()` eğitim yapmaz; few-shot'ta örnekler yalnızca eğitim kümesinden seçilir). Böylece `Deney` ve `Degerlendirici` sınıfları hangi modelin çalıştığını bilmeden hepsini aynı şekilde eğitir, test eder ve karşılaştırır. Bu, deney protokolündeki "aynı koşullarda karşılaştırma" ilkesinin kod karşılığıdır.
 
 ```mermaid
 classDiagram
@@ -110,6 +115,7 @@ classDiagram
         +str baslik
         +str metin
         +str url
+        +bool tekrar_mi
     }
 
     class KapToplayici {
@@ -139,6 +145,13 @@ classDiagram
         NOTR
     }
 
+    class HakemKarari {
+        +str bildirim_id
+        +str hakem
+        +Sinif nihai_etiket
+        +str gerekce
+    }
+
     class EtiketPartisi {
         +str parti_adi
         +str kilavuz_surumu
@@ -146,6 +159,7 @@ classDiagram
         +uyusmazliklar() list~str~
         +nihai_etiketler() DataFrame
     }
+    note for EtiketPartisi "nihai etiket = ortak etiket<br/>veya hakem kararı" 
 
     class VeriBolucu {
         +float egitim_orani
@@ -181,6 +195,7 @@ classDiagram
         +float ogrenme_orani
         +int epoch
     }
+    note for LLMSiniflandirici "zero-shot: egit() eğitim yapmaz<br/>few-shot: örnekleri yalnızca<br/>eğitim kümesinden seçer" 
     class LLMSiniflandirici {
         +str model_surumu
         +str istem
@@ -209,11 +224,14 @@ classDiagram
         +bootstrap_fark(Sonuc, Sonuc) tuple
         +mcnemar(Sonuc, Sonuc) float
         +hata_analizi(Sonuc) DataFrame
+        +kirlenme_alt_kumesi(Sonuc, date) float
     }
 
     KapToplayici ..> Duyuru : üretir
     Temizleyici ..> Duyuru : dönüştürür
-    EtiketPartisi "1" o-- "*" Etiket
+    EtiketPartisi "1" *-- "2..*" Etiket
+    EtiketPartisi "1" *-- "0..*" HakemKarari
+    HakemKarari --> Sinif
     Etiket --> Sinif
     Etiket --> Duyuru
     VeriBolucu ..> EtiketPartisi : nihai etiketleri kullanır
@@ -281,11 +299,14 @@ sequenceDiagram
     M-->>D: tahminler + süre + maliyet
     end
 
-    D->>G: metrikler, karışıklık matrisi
-    G-->>D: Sonuc
-    D->>K: tarih, commit, model sürümü, ayarlar, sonuç
-    A->>G: modeller arası karşılaştırma
+    D->>D: Sonuc oluştur (tahminler, süre, maliyet)
+    D->>G: macro_f1, sınıf bazlı, karışıklık matrisi
+    G-->>D: metrikler
+    D->>K: tarih, commit, model sürümü, istem, ayarlar, Sonuc
+    A->>G: modeller arası karşılaştırma (tüm Sonuc'lar)
     G-->>A: bootstrap %95 GA, McNemar p-değeri
+    A->>G: hata analizi + kirlenme alt kümesi (LLM kesme tarihi sonrası)
+    G-->>A: sınıf / duyuru türü bazlı hatalar, alt küme sonuçları
 ```
 
 ## 6. Veri modeli
@@ -295,8 +316,10 @@ Veriler başlangıçta CSV / Parquet dosyalarında tutulur. Tablolar ve ilişkil
 ```mermaid
 erDiagram
     DUYURU ||--o{ ETIKET : "etiketlenir"
-    DUYURU ||--o| HAKEM_KARARI : "uyuşmazlıkta"
-    DUYURU ||--|| BOLME : "atanır"
+    DUYURU ||--o{ HAKEM_KARARI : "uyuşmazlıkta"
+    DUYURU ||--o| REFERANS_ETIKET : "nihai etiketi"
+    DUYURU ||--o| UZMAN_KONTROLU : "alt kümedeyse"
+    DUYURU ||--o| BOLME : "atanır"
     DUYURU ||--o{ TAHMIN : "tahmin edilir"
     PARTI ||--o{ ETIKET : "içerir"
     PARTI ||--o{ HAKEM_KARARI : "içerir"
@@ -322,44 +345,64 @@ erDiagram
         float kappa
     }
     ETIKET {
-        string bildirim_id FK
-        string parti_adi FK
-        string etiketleyici
+        string bildirim_id PK,FK
+        string parti_adi PK,FK
+        string etiketleyici PK
         string etiket
         bool belirsiz
         string notlar
     }
     HAKEM_KARARI {
-        string bildirim_id FK
-        string parti_adi FK
+        string bildirim_id PK,FK
+        string parti_adi PK,FK
         string nihai_etiket
         string gerekce
     }
+    REFERANS_ETIKET {
+        string bildirim_id PK,FK
+        string nihai_etiket
+        string kaynak "uzlasi / hakem"
+        bool belirsiz
+        string parti_adi FK
+    }
+    UZMAN_KONTROLU {
+        string bildirim_id PK,FK
+        string uzman_etiketi
+        string notlar
+    }
     BOLME {
-        string bildirim_id FK
+        string bildirim_id PK,FK
         string kume "egitim / dogrulama / test"
     }
     DENEY {
         string deney_id PK
         string model_ailesi
         string model_surumu
+        string istem_kosulu "zero-shot / few-shot / yok"
+        date egitim_kesme_tarihi
         string commit
         int seed
         json ayarlar
+        string donanim
         datetime tarih
     }
     TAHMIN {
-        string deney_id FK
-        string bildirim_id FK
+        string deney_id PK,FK
+        string bildirim_id PK,FK
         string tahmin
+        text ham_cikti
         float sure_ms
+        float maliyet
     }
 ```
 
-- `ETIKET` tablosu her duyuru için iki satır içerir (iki etiketleyici).
+- `ETIKET` tablosu her duyuru için en az iki satır içerir (iki etiketleyici); kılavuz revizyonu sonrası yeniden etiketlenen duyurular yeni partide tekrar yer alır.
 - `HAKEM_KARARI` yalnızca iki etiketin farklı olduğu duyurular için oluşur.
+- `REFERANS_ETIKET` her duyurunun modellerin eğitildiği ve test edildiği nihai etiketini tutar; `kaynak` alanı etiketin uzlaşıdan mı hakemden mi geldiğini gösterir.
+- `UZMAN_KONTROLU` yalnızca uzman desteği sağlanırsa ve rastgele seçilen alt küme için doldurulur.
 - `BOLME` bir kez oluşturulur ve dondurulur (bkz. [DENEY_PROTOKOLU.md](DENEY_PROTOKOLU.md)).
-- `TAHMIN` her deney için test kümesindeki her duyuruya bir satır içerir; bootstrap ve McNemar bu tablo üzerinden hesaplanır.
+- `TAHMIN` her deney için test kümesindeki her duyuruya bir satır içerir; bootstrap ve McNemar bu tablo üzerinden hesaplanır. LLM'in ham yanıtı `ham_cikti` alanında saklanır.
+- `DENEY.egitim_kesme_tarihi` LLM veri kirlenmesi analizinde, bu tarihten sonra yayınlanan test duyurularını ayırmak için kullanılır.
 
 ## Diyagramları güncellemek
 

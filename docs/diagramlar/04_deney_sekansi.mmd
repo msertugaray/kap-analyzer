@@ -29,8 +29,11 @@ sequenceDiagram
     M-->>D: tahminler + süre + maliyet
     end
 
-    D->>G: metrikler, karışıklık matrisi
-    G-->>D: Sonuc
-    D->>K: tarih, commit, model sürümü, ayarlar, sonuç
-    A->>G: modeller arası karşılaştırma
+    D->>D: Sonuc oluştur (tahminler, süre, maliyet)
+    D->>G: macro_f1, sınıf bazlı, karışıklık matrisi
+    G-->>D: metrikler
+    D->>K: tarih, commit, model sürümü, istem, ayarlar, Sonuc
+    A->>G: modeller arası karşılaştırma (tüm Sonuc'lar)
     G-->>A: bootstrap %95 GA, McNemar p-değeri
+    A->>G: hata analizi + kirlenme alt kümesi (LLM kesme tarihi sonrası)
+    G-->>A: sınıf / duyuru türü bazlı hatalar, alt küme sonuçları

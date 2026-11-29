@@ -1,7 +1,9 @@
 erDiagram
     DUYURU ||--o{ ETIKET : "etiketlenir"
-    DUYURU ||--o| HAKEM_KARARI : "uyuşmazlıkta"
-    DUYURU ||--|| BOLME : "atanır"
+    DUYURU ||--o{ HAKEM_KARARI : "uyuşmazlıkta"
+    DUYURU ||--o| REFERANS_ETIKET : "nihai etiketi"
+    DUYURU ||--o| UZMAN_KONTROLU : "alt kümedeyse"
+    DUYURU ||--o| BOLME : "atanır"
     DUYURU ||--o{ TAHMIN : "tahmin edilir"
     PARTI ||--o{ ETIKET : "içerir"
     PARTI ||--o{ HAKEM_KARARI : "içerir"
@@ -27,35 +29,52 @@ erDiagram
         float kappa
     }
     ETIKET {
-        string bildirim_id FK
-        string parti_adi FK
-        string etiketleyici
+        string bildirim_id PK,FK
+        string parti_adi PK,FK
+        string etiketleyici PK
         string etiket
         bool belirsiz
         string notlar
     }
     HAKEM_KARARI {
-        string bildirim_id FK
-        string parti_adi FK
+        string bildirim_id PK,FK
+        string parti_adi PK,FK
         string nihai_etiket
         string gerekce
     }
+    REFERANS_ETIKET {
+        string bildirim_id PK,FK
+        string nihai_etiket
+        string kaynak "uzlasi / hakem"
+        bool belirsiz
+        string parti_adi FK
+    }
+    UZMAN_KONTROLU {
+        string bildirim_id PK,FK
+        string uzman_etiketi
+        string notlar
+    }
     BOLME {
-        string bildirim_id FK
+        string bildirim_id PK,FK
         string kume "egitim / dogrulama / test"
     }
     DENEY {
         string deney_id PK
         string model_ailesi
         string model_surumu
+        string istem_kosulu "zero-shot / few-shot / yok"
+        date egitim_kesme_tarihi
         string commit
         int seed
         json ayarlar
+        string donanim
         datetime tarih
     }
     TAHMIN {
-        string deney_id FK
-        string bildirim_id FK
+        string deney_id PK,FK
+        string bildirim_id PK,FK
         string tahmin
+        text ham_cikti
         float sure_ms
+        float maliyet
     }
